@@ -104,14 +104,17 @@ def test_login_usuario_bloqueado(driver):
 
     # 1. Acessar a página inicial de login
     driver.get("https://www.saucedemo.com/")
+    time.sleep(3)  # Pequena pausa para garantir que a página esteja carregada
 
     # 2. Preencher credenciais do usuário bloqueado e clicar em Login
     wait.until(EC.visibility_of_element_located((By.ID, "user-name"))).send_keys(
         "locked_out_user"
     )
+    time.sleep(3)  # Pequena pausa para garantir que o campo de senha esteja pronto
     driver.find_element(By.ID, "password").send_keys("secret_sauce")
+    time.sleep(3)  # Pequena pausa para garantir que o campo de sobrenome esteja pronto
     driver.find_element(By.ID, "login-button").click()
-
+    time.sleep(3)  # Pequena pausa para garantir que a mensagem de erro esteja visível
     # 3. Asserção 1: Confirmar que o usuário permaneceu na página de login
     assert driver.current_url == "https://www.saucedemo.com/"
 
@@ -123,3 +126,4 @@ def test_login_usuario_bloqueado(driver):
         mensagem_erro.text
         == "Epic sadface: Sorry, this user has been locked out."
     )
+    time.sleep(3)  # Pequena pausa para garantir que o campo de sobrenome esteja pronto

@@ -42,6 +42,7 @@ O projeto utiliza um arquivo `pytest.ini` na raiz para padronizar as opções de
 ```ini
 [pytest]
 addopts = -v --html=relatorio.html --self-contained-html
+```
 
 ---
 

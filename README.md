@@ -35,6 +35,16 @@ pip install -r requirements.txt
 
 ---
 
+## ⚙️ Configuração do Pytest (`pytest.ini`)
+
+O projeto utiliza um arquivo `pytest.ini` na raiz para padronizar as opções de execução dos testes e gerar o relatório visual automaticamente sempre que o comando `pytest` for executado:
+
+```ini
+[pytest]
+addopts = -v --html=relatorio.html --self-contained-html
+
+---
+
 ## 🧪 Cenários de Teste Cobertos
 
 Os testes automatizados validam os principais fluxos da aplicação de demonstração **Sauce Demo** (`https://www.saucedemo.com/`):

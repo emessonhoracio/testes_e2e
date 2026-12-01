@@ -6,7 +6,10 @@ Este documento descreve o passo a passo para configurar o ambiente, estruturar e
 
 ## 📋 Pré-requisitos
 
-* **Python 3.8+** instalado na máquina.
+* **Python 3.15.2** instalado na máquina.
+* **Pytest-html 4.2.0** instalado na máquina.
+* **Pytest 9.2.0** instalado na máquina.
+* **Selenium 4.54.0** instalado na máquina.
 * Navegador compatível instalado (ex: Google Chrome, Firefox ou Edge).
 
 ---
@@ -30,18 +33,30 @@ venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-> **Nota:** Versões recentes do Selenium já incluem o **Selenium Manager**, que baixa e gerencia o driver do navegador automaticamente, dispensando configurações manuais de `chromedriver` ou `geckodriver`.
-
 ---
 
-### 2. Estrutura do Teste E2E
+## 🧪 Cenários de Teste Cobertos
 
-O ciclo de vida de um teste E2E segue quatro etapas principais:
+Os testes automatizados validam os principais fluxos da aplicação de demonstração **Sauce Demo** (`https://www.saucedemo.com/`):
 
-1. **Inicialização do WebDriver:** Abertura da instância do navegador.
-2. **Navegação e Espera Explícita (`WebDriverWait`):** Acesso à URL e aguardo pelo carregamento dos elementos sem o uso de `time.sleep()`.
-3. **Simulação de Ações:** Preenchimento de campos, cliques e navegação simulando a jornada real do usuário.
-4. **Asserções e Encerramento:** Validação do resultado esperado e fechamento seguro do navegador (`driver.quit()`).
+### 1. Jornada Completa de Compra (Fluxo Feliz)
+* **Objetivo:** Garantir que um usuário padrão consiga realizar todo o ciclo de compra na loja.
+* **Credenciais:** `standard_user` / `secret_sauce`
+* **Etapas validadas:**
+  1. Login com sucesso na plataforma.
+  2. Adição de dois produtos ao carrinho (*Sauce Labs Backpack* e *Sauce Labs Bike Light*) e validação do contador no ícone do carrinho (`2`).
+  3. Conferência dos itens listados na tela do carrinho.
+  4. Preenchimento dos dados de entrega no checkout.
+  5. Validação do resumo financeiro (subtotal, impostos e valor total).
+  6. Finalização do pedido e exibição da confirmação (`Thank you for your order!`).
+
+### 2. Tentativa de Login com Usuário Bloqueado (Fluxo Negativo)
+* **Objetivo:** Assegurar que contas bloqueadas sejam impedidas de acessar o sistema e recebam o feedback adequado.
+* **Credenciais:** `locked_out_user` / `secret_sauce`
+* **Etapas validadas:**
+  1. Tentativa de autenticação na página inicial.
+  2. Permanência na URL de login sem redirecionamento para o catálogo.
+  3. Exibição da mensagem de erro esperada: `Epic sadface: Sorry, this user has been locked out.`
 
 ---
 

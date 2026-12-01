@@ -1,0 +1,4 @@
+venv_tests_end_to_end/
+.pytest_cache/
+__pycache__/
+relatorio.html

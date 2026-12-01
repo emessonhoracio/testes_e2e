@@ -27,7 +27,6 @@ def driver():
     yield browser
     browser.quit()
 
-
 def test_jornada_completa_compra(driver):
     wait = WebDriverWait(driver, 10)
 
@@ -88,3 +87,28 @@ def test_jornada_completa_compra(driver):
         EC.visibility_of_element_located((By.CLASS_NAME, "complete-header"))
     )
     assert mensagem_sucesso.text == "Thank you for your order!"
+
+def test_login_usuario_bloqueado(driver):
+    wait = WebDriverWait(driver, 10)
+
+    # 1. Acessar a página inicial de login
+    driver.get("https://www.saucedemo.com/")
+
+    # 2. Preencher credenciais do usuário bloqueado e clicar em Login
+    wait.until(EC.visibility_of_element_located((By.ID, "user-name"))).send_keys(
+        "locked_out_user"
+    )
+    driver.find_element(By.ID, "password").send_keys("secret_sauce")
+    driver.find_element(By.ID, "login-button").click()
+
+    # 3. Asserção 1: Confirmar que o usuário permaneceu na página de login
+    assert driver.current_url == "https://www.saucedemo.com/"
+
+    # 4. Asserção 2: Validar a exibição e o texto exato da mensagem de bloqueio
+    mensagem_erro = wait.until(
+        EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-test='error']"))
+    )
+    assert (
+        mensagem_erro.text
+        == "Epic sadface: Sorry, this user has been locked out."
+    )
